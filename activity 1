@@ -1,0 +1,37 @@
+# Base class
+class Device:
+    def __init__(self, brand, model):
+        self.brand = brand
+        self.model = model
+
+    def info(self):
+        return f"{self.brand} {self.model}"
+
+
+# Inherited class
+class Smartphone(Device):
+    def __init__(self, brand, model, storage, battery):
+        super().__init__(brand, model)   # Inheriting from Device
+        self.storage = storage
+        self.battery = battery
+
+    def call(self, number):
+        print(f"📞 Calling {number} from {self.info()}")
+
+    def charge(self, percent):
+        self.battery = min(100, self.battery + percent)
+        print(f"🔋 Battery charged to {self.battery}%")
+
+    # Encapsulation (private attribute)
+    __os_version = "1.0"
+
+    def update_os(self, version):
+        self.__os_version = version
+        print(f"💻 OS updated to version {self.__os_version}")
+
+
+# Example usage
+phone1 = Smartphone("Samsung", "Galaxy S24", "256GB", 80)
+phone1.call("123-456-7890")
+phone1.charge(15)
+phone1.update_os("2.0")
